@@ -1,5 +1,11 @@
-// استرجاع الكتب المحفوظة عند فتح الصفحة
 document.addEventListener('DOMContentLoaded', loadBooks);
+
+const defaultBooks = [
+    { id: 1, title: 'الأمير الصغير', author: 'أنطوان دو سانت إكزوبيري' },
+    { id: 2, title: 'مادة الكيمياء', author: 'وزارة التعليم' },
+    { id: 3, title: 'مادة الرياضيات', author: 'وزارة التعليم' },
+    { id: 4, title: 'مادة اللغة الإنجليزية', author: 'وزارة التعليم' }
+];
 
 function addBook() {
     const titleInput = document.getElementById('bookTitle');
@@ -43,7 +49,13 @@ function saveBook(book) {
 }
 
 function loadBooks() {
-    let books = JSON.parse(localStorage.getItem('kitabi_books')) || [];
+    let books = JSON.parse(localStorage.getItem('kitabi_books'));
+
+    if (books === null) {
+        books = defaultBooks;
+        localStorage.setItem('kitabi_books', JSON.stringify(books));
+    }
+
     books.forEach(book => renderBook(book));
 }
 
